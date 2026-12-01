@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darhan Bektaban AlphaBet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Unbounded:wght@600&display=swap">
+<style>
+/* VOICE everyday learning: a calm, exact reference for a Kazakh alphabet typed on any keyboard
+   IDEA the QAZ keyboard itself: every letter is a key, every combined letter a sequence of pressed keys
+   PICTURE the keyboard drawn large; the Q-A-Z column in gold; a letter's keys press down in typing order
+   COLOUR flag sky #00afca field, white keycaps, ink #0b2530, flag gold #fec50c; the same at night in deep teal
+   TYPE Unbounded 600 for keys and titles + Noto Sans for text
+   LAYOUT laptop: title row, keyboard left and letter card right; phone: title, keyboard, card, then voice, alphabet, reader, rules */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#081d23);--ink:light-dark(#0b2530,#e6f4f7);--mut:light-dark(#46636d,#9dbcc4);
+--sky:light-dark(#00afca,#0a3a45);--deck:light-dark(#087a8f,#04262e);
+--cap:light-dark(#fff,#174d59);--capt:light-dark(#fff,#1e5c69);--capb:light-dark(#dcebef,#0f3d47);--side:light-dark(#05586a,#02191e);--capi:light-dark(#0b2530,#eaf8fb);
+--vow:light-dark(#cfeff7,#1f6676);--vowt:light-dark(#e6f8fc,#277587);--vowb:light-dark(#b2e0eb,#17515d);
+--gold:#fec50c;--goldt:#ffd84a;--goldb:#dda600;--golds:light-dark(#7a5c00,#4d3a00);--goldi:#231a00;
+--sel:light-dark(#0b2530,#f2fbfd);--seli:light-dark(#fff,#0b2530);
+--card:light-dark(#fff,#0b2830);--line:light-dark(#cfe6ec,#1d4752);--tside:light-dark(#a8dbe6,#03161b);--rule:light-dark(rgba(11,37,48,.3),rgba(230,244,247,.25))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--ink:#0b2530;--mut:#46636d;--sky:#00afca;--deck:#087a8f;--cap:#fff;--capt:#fff;--capb:#dcebef;--side:#05586a;--capi:#0b2530;--vow:#cfeff7;--vowt:#e6f8fc;--vowb:#b2e0eb;--golds:#7a5c00;--sel:#0b2530;--seli:#fff;--card:#fff;--line:#cfe6ec;--tside:#a8dbe6;--rule:rgba(11,37,48,.3)}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sky{background:var(--sky);color:var(--ink)}
+h1,h2,.cl,.key b,.tile b,.mark span,kbd,.chip b{font-family:Unbounded,"Noto Sans",system-ui,sans-serif;font-weight:600}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 20px}
+h3{font-size:16px;line-height:1.3;margin:0 0 10px}
+p{margin:0}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(14px,2.4vw,28px);align-items:start;margin-bottom:clamp(22px,3vw,36px)}
+.mark{display:grid;gap:4px;padding-top:4px}
+.mark span{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:linear-gradient(var(--goldt),var(--gold));box-shadow:inset 0 -3px 0 var(--goldb),0 2px 0 var(--golds);color:var(--goldi);font-size:14px}
+.mark span:nth-child(2){margin-left:8px}
+.mark span:nth-child(3){margin-left:24px}
+.sub{font-size:clamp(17px,1.9vw,20px);font-weight:500;line-height:1.35;margin-top:12px}
+.lede{grid-column:1/-1;max-width:62ch}
+@media(min-width:900px){.head{grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr)}.lede{grid-column:auto;align-self:end}}
+.stage{display:grid;gap:24px}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.deck{--g:4px;background:var(--deck);border-radius:18px;padding:clamp(6px,1.4vw,14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 0 rgba(2,40,48,.2)}
+.row{display:flex;gap:var(--g);margin-bottom:var(--g)}
+.row .key{flex:0 0 calc((100% - 9*var(--g))/10)}
+.r2 .key:first-child{margin-left:calc((100% + var(--g))/40)}
+.r3 .key:first-child{margin-left:calc((100% + var(--g))*3/40)}
+.key{position:relative;height:clamp(48px,7vw,62px);border:0;border-radius:clamp(6px,1vw,10px);padding:0 0 3px;background:linear-gradient(var(--capt),var(--cap));color:var(--capi);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 var(--capb),0 3px 0 var(--side);display:grid;place-items:center;cursor:pointer;transition:transform .08s}
+.key b{font-size:clamp(17px,2.5vw,23px);line-height:1}
+.key.v{background:linear-gradient(var(--vowt),var(--vow));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 var(--vowb),0 3px 0 var(--side)}
+.key.g{background:linear-gradient(var(--goldt),var(--gold));color:var(--goldi);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 0 var(--goldb),0 3px 0 var(--golds)}
+.key.l{background:transparent;box-shadow:none;border:1.5px dashed rgba(255,255,255,.7);color:#fff}
+.key:active{transform:translateY(2px)}
+.key.on{background:var(--sel);color:var(--seli);border-color:transparent;transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.3),0 1px 0 var(--side);z-index:1;animation:flash .45s var(--d,0s)}
+@keyframes flash{from{background:var(--gold);color:var(--goldi)}}
+.key em{position:absolute;top:-8px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--goldi);font:700 13px/20px "Noto Sans",sans-serif;font-style:normal;text-align:center;display:none;box-shadow:0 1px 0 var(--golds)}
+.key.on em:not(:empty){display:block}
+.dl{color:#fff;font-size:13px;font-weight:500;margin:12px 2px 6px}
+.combos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.cb{height:clamp(46px,6vw,56px)}
+.cb b{font-size:clamp(15px,1.8vw,18px)}
+.cb.n3 b{font-size:clamp(14px,1.6vw,17px)}
+.cb.n4 b{font-size:clamp(13px,1.5vw,16px);letter-spacing:-.03em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:16px 0 0;font-size:14px;font-weight:500}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{width:18px;height:18px;border-radius:5px;background:var(--cap);box-shadow:inset 0 -2px 0 var(--capb)}
+.sw.v{background:var(--vow)}
+.sw.g{background:var(--gold)}
+.sw.l{background:var(--deck);box-shadow:none;border:1.5px dashed rgba(255,255,255,.75)}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(16px,2.4vw,26px);box-shadow:0 8px 0 rgba(2,40,48,.16)}
+.ct{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-bottom:20px}
+.cl{font-size:clamp(40px,5.4vw,56px);line-height:1}
+.ty{font-size:16px;color:var(--mut)}
+.cg{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px 16px;align-items:center}
+.lb{color:var(--mut);font-size:14px}
+.exs{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:19px;font-weight:500}
+mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.kb{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kb i{font-style:normal;color:var(--mut)}
+kbd{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(var(--capt),var(--cap));box-shadow:inset 0 -3px 0 var(--capb),0 2px 0 var(--tside);font-size:15px;color:var(--ink)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 0 var(--tside);font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.cn{margin-top:16px;color:var(--mut);font-size:15px}
+#dyb{padding-bottom:0}
+.chip small{color:var(--mut);font-size:13px;font-weight:500}
+.chip.on{background:var(--sel);color:var(--seli);border-color:var(--sel)}
+.chip.on small{color:inherit}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.wd{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(var(--capt),var(--cap));box-shadow:inset 0 -3px 0 var(--capb),0 2px 0 var(--tside);color:var(--ink);cursor:pointer;text-align:left}
+.wd svg{flex:none;color:var(--sky)}
+.wd b{display:block;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.wd b.lg{font-size:14px}
+@media(max-width:420px){.wd{padding:8px 10px;gap:8px}.wd b.lg{font-size:13px}}
+@media(min-width:600px){.words{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.wd.on{background:var(--sel);color:var(--seli);border-color:var(--sel)}
+.wd.on svg{color:inherit}
+.wd.on svg path{fill:var(--sel)}
+.wd.sm{display:inline-flex;min-height:44px;padding:6px 12px 6px 8px;gap:8px}
+.wd.sm b{font-weight:600}
+.wd.ic{width:36px;height:36px;min-height:0;padding:0;justify-content:center;margin-left:4px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media(min-width:600px){#t1{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}}
+@media(min-width:1000px){#t1{grid-template-columns:repeat(15,minmax(0,1fr))}}
+.tile{display:grid;place-items:center;min-height:58px;padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(var(--capt),var(--cap));box-shadow:inset 0 -3px 0 var(--capb),0 2px 0 var(--tside);color:var(--ink);cursor:pointer}
+.tile b{font-size:20px;line-height:1}
+.tile b.n3{font-size:16px}
+.tile b.n4{font-size:14px;letter-spacing:-.03em}
+.tile.v{background:linear-gradient(var(--vowt),var(--vow));box-shadow:inset 0 -3px 0 var(--vowb),0 2px 0 var(--tside)}
+.tile.l{background:transparent;border-style:dashed;box-shadow:none}
+.tile.on{background:var(--sel);color:var(--seli);border-color:var(--sel)}
+.two{display:grid;gap:28px;margin-top:32px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.rd{display:grid;gap:24px}
+@media(min-width:900px){.rd{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
+.desc{max-width:56ch}
+textarea{display:block;width:100%;min-height:110px;margin-top:16px;padding:12px 14px;font:17px/1.5 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;resize:vertical}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.small{font-size:14px;color:var(--mut);margin-top:12px}
+.out{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.oh h3{margin:0}
+.btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(var(--capt),var(--cap));box-shadow:inset 0 -3px 0 var(--capb),0 2px 0 var(--tside);font-size:15px;font-weight:500;cursor:pointer}
+.il{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}
+.w{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px}
+.tk{display:inline-grid;place-items:center;min-width:26px;height:36px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:18px;font-weight:500;line-height:1}
+.tk.v{background:var(--vow);border-color:var(--vow)}
+.tk.m{box-shadow:inset 0 -3px 0 var(--gold)}
+.tk.l{border-style:dashed}
+.pn{font-size:18px;padding:0 1px}
+.empty{color:var(--mut)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rules{display:grid;gap:18px 32px}
+@media(min-width:760px){.rules{grid-template-columns:1fr 1fr}}
+.rule{border-top:1.5px solid var(--rule);padding-top:14px}
+.rule h3{font-size:17px;margin-bottom:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sky :focus-visible{outline-color:var(--gold)}
+.sky .card :focus-visible{outline-color:var(--ink)}
+@media(hover:hover){.tile:hover,.chip:hover,.btn:hover,.wd:hover{border-color:var(--sky)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band sky">
+<div class="wrap">
+<div class="head">
+<div class="mark" aria-hidden="true"><span>Q</span><span>A</span><span>Z</span></div>
+<div>
+<h1>Darhan Bektaban AlphaBet</h1>
+<p class="sub">Oqyluuy Dybystaluuy<br>QAZ Pernetaqta Tuijme Qalybymen</p>
+</div>
+<p class="lede">Tek qarapajym latyn airipteri, qosymsha belgilersiz: kez kelgen pernetaqtada terip zhazuugha bolady. Tuijmeni basyp kuoirigniz.</p>
+</div>
+<div class="stage" id="stage">
+<div>
+<div class="deck" id="deck" role="group" aria-label="QAZ pernetaqtasy">
+<div class="row" id="r1"></div>
+<div class="row r2" id="r2"></div>
+<div class="row r3" id="r3"></div>
+<p class="dl">Airip tirkesteri</p>
+<div class="combos" id="cmb"></div>
+</div>
+<ul class="legend">
+<li><i class="sw v"></i>Dauuysty</li>
+<li><i class="sw"></i>Dauuyssyz</li>
+<li><i class="sw l"></i>Kirme suoizderdegi airipter</li>
+<li><i class="sw g"></i>QAZ baghany</li>
+</ul>
+</div>
+<section class="card" id="card" aria-live="polite"></section>
+</div>
+</div>
+</header>
+<main>
+<section class="band" id="dyb">
+<div class="wrap">
+<h2>Dybystaluuy</h2>
+<p class="desc">Suoizdi basyp, dybystaluuyn tygndagnyz.</p>
+<div class="words" id="wds"></div>
+</div>
+</section>
+<section class="band" id="abc">
+<div class="wrap">
+<h2>Ailippe reti</h2>
+<div class="tiles" id="t1"></div>
+<div class="two">
+<div><h3>Kirme suoizderdegi airipter</h3><div class="tiles" id="t3"></div></div>
+</div>
+</div>
+</section>
+<section class="band" id="oqu">
+<div class="wrap rd">
+<div>
+<h2>Oqyp kuoirigniz</h2>
+<p class="desc">Osy ailippemen zhazyp kuoirigniz: suoiz airipterge buoilinip shyghady. Dauuysy zhazylghan suoizderdi tygndauugha bolady.</p>
+<label class="vh" for="src">Maitin</label>
+<textarea id="src" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+<div class="pre" id="pre"></div>
+<p class="small">Mysal maitin. Uoiz suoizderignizdi zhazyp kuoirigniz.</p>
+</div>
+<div class="out">
+<div class="oh"><h3>Airip-airippen</h3><button class="btn" id="clr" type="button">Tazalauu</button></div>
+<div class="il" id="il"></div>
+<p class="small">Tirkesterdi qural egn uzyn tirkesten bastap tanjdy: UOI, sodan kejin AI, GH, GN, UI, UU, SH, ZH.</p>
+</div>
+</div>
+</section>
+<section class="band sky" id="erezhe">
+<div class="wrap">
+<h2>Erezheler</h2>
+<div class="rules">
+<div class="rule"><h3>U, UI, UU, UOI - tuoirt buoilek airip</h3><p><b>munda</b>, <b>uimit</b>, <b>tuuraly</b>, <b>uoilegn</b></p></div>
+<div class="rule"><h3>UOI airqashan osy retpen zhazylady</h3><p><b>suoiz</b>, <b>kuoiz</b>, <b>uoilegn</b></p></div>
+<div class="rule"><h3>Dauuyssyzdan kejin J "ij" ne "yj" bolyp estiledi</h3><p><b>kjim</b>, <b>bjik</b>, <b>qjyn</b></p></div>
+<div class="rule"><h3>Qatar kelgen eki J bireuu bolyp zhazylady</h3><p><b>sjaqty</b>, <b>kjuu</b></p></div>
+<div class="rule"><h3>GN men GH qatar kelse, ekeuui de tolyq zhazylady</h3><p><b>tagngha</b>, <b>sognghy</b>, <b>aldygnghy</b></p></div>
+<div class="rule"><h3>Airip tirkesinign tek birinshi airpi uilken bolady</h3><p><b>Ailippe</b>, <b>Uoilegn</b>, <b>Zher</b></p></div>
+<div class="rule"><h3>C, F, V, W, X kirme suoizderde ghana qoldanylady</h3><p><b>fajl</b>, <b>vagon</b></p></div>
+<div class="rule"><h3>Tirkes eki tuirli oqylatyndaj kuoirinse, qazaq suoizinde ony uindestik zagny sheshedi</h3><p><b>aigngime</b>, <b>ailippe</b></p></div>
+</div>
+</div>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const VB='Zhuuan dauuysty',VF='Zhignishke dauuysty',CL='Qatagn dauuyssyz',CV='Ujagn dauuyssyz',CS='Uindi dauuyssyz',KR='Kirme suoizderde ghana qoldanylady.';
+/* letter: type, example words, related letters, note, loanwords only */
+const D={
+A:{t:VB,ex:['ana'],r:['AI']},
+AI:{t:VF,ex:['ailippe']},
+B:{t:CV,ex:['bolashaq']},
+D:{t:CV,ex:['dybys']},
+E:{t:VF,ex:['el'],n:'Suoiz basynda "je" bolyp estiledi: el.'},
+G:{t:CV,ex:['guil'],r:['GH','GN']},
+GH:{t:CV,ex:['ghalam']},
+H:{t:CL,ex:['ruuh','qaharman'],r:['GH','SH','ZH']},
+I:{t:VF,ex:['bir'],r:['AI','UI','UOI']},
+J:{t:CS,ex:['kjim','tuijme'],n:'Dauuyssyzdan kejin J "ij" ne "yj" bolyp estiledi: kjim, qjyn.'},
+K:{t:CL,ex:['kuoiz']},
+L:{t:CS,ex:['til']},
+M:{t:CS,ex:['mektep']},
+N:{t:CS,ex:['nan'],r:['GN']},
+GN:{t:CS,ex:['tagn'],n:'GN suoiz basynda kelmejdi.'},
+O:{t:VB,ex:['oquu'],r:['UOI']},
+UOI:{t:VF,ex:['uoilegn']},
+P:{t:CL,ex:['pernetaqta']},
+Q:{t:CL,ex:['qazaq']},
+R:{t:CS,ex:['raqmet']},
+S:{t:CL,ex:['suoiz','sjrk'],r:['SH']},
+SH:{t:CL,ex:['shabyt']},
+T:{t:CL,ex:['tuughan']},
+U:{t:VB,ex:['qus'],r:['UI','UU','UOI']},
+UI:{t:VF,ex:['uimit']},
+UU:{t:CS,ex:['tuuraly']},
+Y:{t:VB,ex:['ystyq']},
+Z:{t:CV,ex:['zaman'],r:['ZH']},
+ZH:{t:CV,ex:['zhuirek']},
+F:{t:CL,ex:['fajl'],k:1},
+V:{t:CV,ex:['vagon'],k:1},
+C:{k:1},
+W:{k:1},
+X:{k:1}
+};
+const VOWK=new Set(['A','E','I','O','U','Y','AI','UOI','UI']),GQ=new Set(['Q','A','Z']);
+const R=[['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L'],['Z','X','C','V','B','N','M']];
+const CMB=['AI','GH','GN','UOI','UI','UU','SH','ZH'];
+const ORD=['A','AI','B','D','E','G','GH','H','I','J','K','L','M','N','GN','O','UOI','P','Q','R','S','SH','T','U','UI','UU','Y','Z','ZH'];
+const LOAN=['C','F','V','W','X'],AO=ORD.concat(LOAN);
+/* recorded words: the file audio/<word>.mp3 holds the author's voice */
+const WORDS=['abaj','abajlauu','abajsyz','abajsyzda','abaqty','abyr','abyroj','abyrojly','abyrzhuu','abyrzhyghan','abysyn','abyz','adal','adaldyq','adam','adamgershilik','adamshylyq','adamzat','adygn','adym','adymda','adyrnaly','agha','agharuu','aghajyn','aghajyndas','aghar','aghartuushylyq','aghartyluu','aghash','aghym','aghylshyndyq','aghys','aghytuu','agn','agndy','agngharuu','agngharymdy','agnqauu','agnqyldaq','agnshy','agnyz','aidettegi','aidet','agnsauu','agnyraghan','agnshylyq','aidettenuu','aideptilik','aidepti','aidemilik','aidemi','aidebjetshi','aidebjet','aidebj','aibzhildik','aibzel','aidep','aibiger','aibden','aikeluu','aijtpese','aijel','aidil','aigngime','aidis','aidilet','aik','aijtkenmen','aijnektelgen','aijgili','aidistemelik','aidisnama','aike','aijnek','aijgilenuu','aidisteme','aidiletsiz','aidildik','aijteuuir','aimir','ailem','aikimshilik','aikimshi','aikim','ailsiz','aileuumettik','aimirshi','ailsizdik','ailimzhettik','ailim','aildekim','ailde','ailpet','aili','ailgi','aildeqajda','ail','ailippe','aimjan','aireket','ainuran','ainshi','ain','airiptes','airlendiruu','airkim','airqjly','airqashan','airkez','airegn','airbir','air','aipsana','aip','ainshilik','aine','aipke','airjne','airqalaj','aiuulet','aiser','aiuuen','aiuuezhaj','aiuues','aiuue','aiuu','aittegn','aiskerj','aisker','aishekej','airtuirli','aiuuljelik','aiuuesqoj','aisersiz','aiserli','aisemdik','aisem','airtuirlilik','aisirese','ajalauu','aizirge','aizirlik','aizirleuu','aizir','aizil','aiuure','ajaldama','aizirleuushi','aizilqojlyq','aizhim','ajarlyq','ajar','ajaq','ajaly','ajaldatuu','ajaqtalmaghan','ajanbaj','ajan','aj','ajauu','ajdauu','ajmaq','ajauushylyq','ajghaq','ajdyn','ajbyn','ajbar','ajlaker','ajghyr','ajghajla','ajdarlylyq','ajbarlylyq','ajbalta','ajaz','ajmaqtyq','ajlyq','ajlakerlik','ajdyndy','ajdar','ajtuu','ajnaldyruu','ajnaluu','ajtqyzuu','ajtysuu','ajyp','ajnalym','ajnala','ajna','ajyl','ajt','ajshyqtauu','ajqaj','ajuu','ajtysker','ajtqysh','ajran','ajqyndyq','ajqyn','ajqas','ajyrbastauu','ajyrmashylyq','ajyrma','ajyppul','alauuyzdyq','alagn','alauu','alajaq','ajyptauu','ajyr','ajypty','alagnqaj','alakuoiz','alasha','alauulaghan','ala','alabugha','alagnghasar','alaqan','alasa','alqap','alqa','aldyn','almasuu','alghyshart','alghys','alghyr','aldauu','aldanysh','aldygnguini','aldynghy','alghyrlanuu','alghyrlyq','alhory','alma','alpys','alqaly','aldamshy','aldyndaghy','almurt','alystauu','alystatuu','aluu','amandasuu','alysuu','alys','amal','amanat','alym','alshaqtyq','alty','altyn','alyp','alypsatar','aman','amandyq','amalsyzdyq','amandyqta','aluushy','alqasy','anyqtauu','aparuu','ana','anar','apa','apat','aqjqat','aqparat','analyq','anyqtama','anauu','apta','aptalyq','apaly','aqbuoiken','aq','aqmarqa','aqkuoignil','aqkis','aqbas','aqyldasuu','aqtauu','aqsaqal','aqyl','aqtaluu','aqyq','aqyn','aqylshy','aqyldy','aqtauushy','aqshyl','aqshalaj','aqquu','aqyryn','aqylguoijsinuu','aqylguoij','aqtaban','aqshamda','aqsha','aqpejildi','ardaqtauu','aralauu','aqzhelken','aqysyz','arghymaq','ardager','araqatynas','aran','ara','ar','arman','arghykuini','arghy','arbakesh','arba','aramza','aram','aralyq','aralas','aral','arqalauu','armandauu','artuu','aruuana','aruu','arsyz','arqauu','arnauu','arna','artyqshylyq','artyqsha','artyq','arsyzdyq','arsha','arqar','arqan','arqa','arpa','arnauuly','arnaly','aryqtauu','arzanshylyq','arzandyq','arystandaj','aryq','arzan','aryz','arystansha','arystan','aryluu','aruuaq','ashshy','ashamaj','asha','asatajaq','asadal','ashkuoiz','ash','asatuu','as','ashuu','astyrtyndyq','astyq','astauu','asqabaq','aspaz','aspan','ashyqtyq','ashyp','ashyluu','ashshykuoil','asqaqtauu','aspap','aspandauu','ashyq','ashynghan','ashylghan','astana','ashyghan','asqazan','asyruu','asyrauu','asuu','asyrauushy','asyqtyzhilik','asyq','asyltas','asyghuu','asyldanghan','asyl','asyghystyq','asyghys','ataqty','ataq','atan','atameken','at','ata','atalas','atap','atuu','atauu','atastyruu','auudaruu','atyshuuly','atyrap','atta','atqaruu','atzhalman','aty','attastyruu','atqaruushy','atauuly','atqysh','auudan','auula','auudarmashylyq','auulaqtauu','auua','auudarma','auulauu','auuyzsha','auuyr','auuyz','auuruuhana','auuruu','auuyrlyq','auuqat','auumaq','auuyspaly','auuyrtpalyq','auuyrlauu','auuyldyq','auuyldas','auuyl','azamattyq','aza','azamat','az','auuyrsynuu','azhyratuu','baghalauu','azhyramas','azhdaha','azdap','azat','azaptanuu','azap','azhyratylghan','azyq','azhyratuushy','azhar','azghantaj','azyqtandyruu','azharly','azattyq','bagha','baghaly','badam','babalyq','baghuu','baghynuu','baijsheshek','baghyttauushy','baghdarlauu','baghdarlamalyq','baijsheshektej','baijbishe','baghyttauu','baghan','bailkim','baiki','baijge','baghynyshtylyq','baghlan','baghdarlama','baghban','baghyt','baghdar','baghana','bajlauu','baj','bajlanys','bajauu','bajandama','bajan','bajaldy','baisekeles','bajlam','bajla','bajauulyq','bajandauushy','bajandauu','bajaghyda','baisekelestik','baiseke','bajlanysty','bajghyz','bajghus','bajalysh','bajqauu','bajyrda','bajyp','bajsaldylyq','bajraq','bajqauusyzda','bajqauusyz','bajlyqsyz','bajlauuysh','bajtaq','bajsalsyz','bajqampaz','bajqaghysh','bajlyqsyzdyq','bajypty','bajsaldy','bajlyqty','bajlyq','bajtal','bajpaq','balqaraghaj','balgha','balger','balabaqsha','balshyq','balghyndyq','balghyn','balalyq','bal','baltasap','balshyqtalghan','balqyghan','baldyz','bajyrghy','balta','balghashy','balazhandyq','balaq','balapan','bala','baptauu','baqylauu','baptalghan','baluuan','baqyr','balyqshy','baltyr','baqytty','baqyt','baqtashy','baqtalas','baqsha','baqj','baptauushy','balyq','baqyla','baqan','baqa','baq','bapker','baruu','basqa','baspa','bas','barshyn','barmaq','barlauushy','bar','baspaldaq','barsha','barmaqtyq','barlyq','barlyghy','barqan','barmaqtaj','baspaq','baspana','baspahana','barys','basqaruu','basuu','batuu','bastauu','basynuu','batpaq','basylym','basyluu','basshylyqta','basymdyq','basygnqy','basta','bata','basshylyq','batpaqty','basym','basty','bastaluu','basshy','basqur','basylymy','batyruu','bauuluu','bazha','bauuyrlas','bauuyrsaq','bauuyrlastyq','bauulyq','batyrlyq','batyr','batyldyq','bazyna','bauuyr','bauu','batyl','bedel','bederleuu','bedeldi','bejbereket','batys','bederi','bejimdeuu','bejimdeluu','bejtarap','bek','bejhabar','bejneleuu','bejshara','bejtaraptyq','bejzhajlyq','bejbit','bejne','bejnet','bejtanys','bejtanystyq','bejbitshilik','bejzhaj','beker','bejnekuoirsetilim','bejnebajan','bejnetuisirilim','bekituu','bekinis','bekitilgen','bekituushi','belgilengen','belgileuu','belgili','belgilik','belbeuu','beldeuu','beldikti','belgi','bekire','beldeuulik','beles','belgileuuish','bel','beldeme','belgishe','beket','beriluu','beruu','bereke','berilis','belgisiz','belsendi','belsendilik','bergizuu','bermes','ber','berekeli','beriktik','berilgendik','bes','belsenuu','berekesiz','beren','berik','beshpent','besik','betege','betteuu','besiktoj','bet','betashar','bezgeldek','bezhe','betpe','betsiz','besin','bestik','betburys','bilikti','bilgirlenuu','biliktilik','bilezik','bilek','bilgir','bileuu','bilem','bilim','birlik','biriguu','biri','bilte','biliner','bilimpaz','birlikte','birge','biregej','bilimqumar','birneshe','birdej','birbetkej','bir','bilimger','bilimdilik','bilimdi','bilinbes','bilimsiz','bjik','biz','bitim','bit','birzhola','bituu','bitiruushi','biteuu','birzhaqty','birqatar','birtutas','birqalypty','birqazan','bjazylyq','bjdajkuoizhe','bjazy','bjdaj','bjdajyq','bj','bje','bjleuu','bojauu','bjikke','bjleuushi','bjiktetuu','bjt','bjyl','bjiktikte','bjlikti','bjshi','bjshik','bjylghy','bjiktik','boja','boj','bojdaq','bojkuijez','bojauushy','bjler','bjlet','bolzhauu','bolat','boran','bojy','bojynsha','bolashaq','bolmys','bolys','bojshagn','bojzhetken','bojzhetuu','bor','borandy','borsyq','bojlauu','bojtasalauu','bolysuushy','bolzham','borpyldaq','bol','bosatuu','bosqa','bostandyq','bozar','bozaryp','borysh','boryshty','bos','bosat','bosmojyn','boz','bozbala','bozzhuirgish','bosagha','bosatuushy','bosbelbeuu','bota','boztorghaj','budyr','bughalyq','buirkit','buirge','bughy','bughauu','bughana','buirkitshi','buikil','buijrek','buiji','buiginnen','bughaz','buirkenshik','buirkemeleuu','builinuu','buildirgen','buigingi','buigiluu','bughuu','buirke','buigin','bujyruu','bulghauu','bulaqtaj','bulagn','bujryq','bula','bujryqty','bujra','buirsiguini','buirme','bujym','buitkil','buitin','buirshik','bulgha','buldyr','bulbul','bulaq','bul','bujda','buoilek','buoigeuu','buoigelek','bulygnghyrlyq','buoile','buoil','buoikse','buoigesin','bult','buoiktergi','buoiget','buoigeluu','buoigel','buoidene','bultartpas','bulghyn','buoikebaj','buoigelmesten','bulzhymas','bulshyq','buruu','buryluu','buryl','burshaq','buoirte','buoiri','buoiltirik','buoilshek','buoilis','burghy','buqa','buoilme','buoilim','buoistek','buoilgish','burmalauu','buoirik','buoilgishtik','buraghysh','buoilindi','buzyluu','buryshtama','buzauu','buz','buuryl','butaq','buta','burysh','burylys','buzuushylyq','buura','buryn','bylghan','bylamyq','bylajsha','bylaj','buulanghan','buu','buuyn','bylghary','bytyragnqy','byltyrghy','byltyr','dagnghoj','daileldeuu','daijekti','daileldi','daimdi','dabyl','dabylshy','dagnghyr','daijek','daghdy','daghdyly','dagnqty','dailel','daim','daimdeuuish','daijeksuoiz','dail','dairipteuu','daimsiz','daipter','dairihana','dairiskerlik','dain','daineker','dainekerleuushi','dairezhe','dairilik','daiuuirleuu','dairezheli','dairi','dairiger','daiuuir','dainekerleuu','dairuumen','daistuir','daistuirli','daiuu','dajyndauu','damuu','damyghan','daryn','dajyndyqty','dalalyq','damytuushylyq','daralyq','daiuulet','daiuuletti','dana','danalyq','dara','daralanuu','dala','damuushy','danyshpan','damytuu','dajyndaluu','daryndylyq','dauuyl','dastan','dauu','dauuly','dauuyssyz','dauuysty','dauukestik','dauuys','demalys','degngejli','degngej','demeuu','demal','demdeuuish','de','demdeuu','degdar','dastarqan','demaluu','dereuu','derekti','dene','deste','dereksiz','derekqor','derbestik','derbes','densauulyq','dendeuu','dert','derekkuoiz','derek','deneli','demeuushilik','demeuushi','digngek','djirmen','djirmenshi','derekter','dogharuu','djqan','dolana','dostyqpen','dorba','dostyqqa','dostyq','dombyra','domalaq','dos','dombyrashy','duinjetanym','duikenshi','duinje','duirkin','duiken','duibir','duigngirshek','duilej','duinjezhuizi','kirpik','kiruu','kishi','kishilik','kishipejil','kisilik','kitap','kjik','kjim','kjindiruu','kjinuu','kjit','kjiz','kjmeshek','kjuu','kuibi','kuideruizuu','kuidik','kuigngir','kuigngirt','kuignirenuu','kuignkilde','kuij','kuijdir','kuijdiruu','kuijek','kuijeuu','kuijeuubala','kuijik','kuijinuu','kuijme','kuijreuu','kuijreuuik','kuijshi','kuijzeluu','kuikirt','kuil','kuilaipara','kuildir','kuildireuuish','ghalam','ghalamat','ghalamdyq','ghalamtor','ghalym','ghalymdar','gharysh','gharyshker','gharyshtyq','ghashyq','ghashyqtyq','ghasyr','ghazhajyp','ghazhajyptanuu','ghazhajyptyq','ghjbrat','ghjbratty','ghjmarat','ghulama','ghumyr','irikteuu','irimshik','is','ish','ishek','ishik','ishpek','izet','jai','jbaly','je','jek','jelik','jesi','jesiz','jgi','jgilik','jgilikke','jgilikti','jilgish','esepteuu','esepteuuish','esepti','esh','eshbir','eshki','eshkim','eshqashan','eshtegne','esik','esine','esirik','esit','eskerme','eskertkish','eskertpe','eskertuu','eskertuusiz','eskeruu','eski','elgezek','elik','elshi','elshilik','eltagnba','eluu','elzhandylyq','em','emdeluushi','emdeuu','emen','emhana','emizuu','emshi','emtjhan','en','endi','endigi','ene','eni','kuirish','kuirke','kuirken','kuirkir','kuirkireuui','kuirsinis','kuirsinuu','kuirtik','kuish','kuishti','kuit','kuitim','kuituu','kuiz','kuizem','kuizen','kuizetshi','kuizeuu','kuoibejtindi','kuoibejtuu','kuoibelek','kuoibinese','kuoiger','kuoigershin','kuoigeruu','kuoignil','kuoignildi','kuoijlek','kuoik','kuoikek','kuoikmojnaq','kuoikqutan','kuoikserke','kuoikseuu','kuoikshil','kuoikshybyn','kuoiktajghaq','kuoiktem','kuoikteuu','kuoikzhjek','entik','enzhar','enzharlyq','er','erekshelik','erezhe','erezhesiz','ergezhejli','erik','eriksiz','erikti','erin','erinshek','erituu','erke','erkekshuoip','erkeletuu','erkelik','erkin','erkindik','kespe','kesuu','ket','ketuu','keuude','keuudelenuu','kezdejsoq','kezdesuu','kezegn','kezektesuu','kidiruu','kilem','kilt','kiltsauu','kim','kimge','kir','kirgizuu','kiris','kirpi','kelisimshart','kelispeuushilik','kelisti','kelisuu','kelsap','keluu','keluui','keme','kemegnger','kemir','kemshilik','kemsituu','kendir','kene','kenetten','kepil','kepken','keptelis','keptiruu','ker','erkinsuu','erlik','erlikpen','ershi','erte','ertede','ertegi','ertegn','ertegngi','ertegngilik','eruu','eruushilik','erzhetuu','es','esejuu','esek','esen','esep','esepshi','esepte','egistikti','egiz','egnbek','egnbekaqy','egnbekkerlik','egnbekqor','egnbekshi','egnbekte','egnireuu','ekeuu','eki','ekinshi','ekizhuizdi','ekpin','ekpindi','eldik','eldimeken','eleuuish','eleuuli','eleuusiz','kebezhe','kebis','kebuu','kedir','kegn','kegnejtuu','kegnes','kegnistik','kegnse','kejde','kejin','kejipker','kek','kekilik','kel','kelbet','keli','kelin','kelinshek','kelisim','kerbez','kerege','kergjuu','keriluu','kerisinshe','kermek','kerneuu','keruuen','keruuet','kes','kese','kesh','keshe','keshiguu','keshirigniz','keshiruu','keshqurym','kesirtke','keskin','keskindeme','eskilik','eskirgen','eskiruu','essiz','este','estelik','estelikke','esten','esti','estirtuu','estuu','et','etek','etik','etikshi','etuu','ez','ezhigej','ezuu','gauuhar','ghylym','ghylymj','guil','guildenuu','guildeuu','guirsil','habarlama','habarlasuu','hal','halyq','han','hat','hatshy','hattama','ignirde','ilgek','ingen','ini','inzhir','inzhuu','kuildiruu','kuilgin','kuilimdeuu','kuilki','kuilshe','kuiluu','kuimain','kuimbez','kuimis','kuin','kuindelikti','kuinikeshe','kuinuzaqqa','kuipi','kuipshek','kuirdeli','kuiregn','kuirek','kuires','kuiretamyr','duiz','duoigngelek','duoigngelenuu','duoinen','duoireki','duoirekilik','durys','durystyq','dushpan','duuadaq','duual','duulygha','dybys','dymqyl','eden','egde','egemendik','egin','eginshi','egistik','jir','jirim','jis','jiske','jissuu','jisti','jnabat','jne','jnelik','jrek','jtajaq','jtelgi','jter','jteruu','jtmuryn','jyq','kaimshat','kairi','kairizhilik','kaisipker','kuoil','kuoilbeuu','kuoilegejleuu','kuoilegnke','kuoilem','kuoilik','kuoilshik','kuoimek','kuoimekshi','kuoimektesuu','kuoimir','kuoimuu','kuoinbis','kuoine','kuoineruu','kuoingish','kuoiniguu','kuoinuu','kuoip','kuoir','kuoirermen','kuoirgendik','kuoirgensiz','kuoirik','kuoirikbas','kuoirikti','kuoirinis','kuoiripkel','kuoirisuu','kuoirkejuu','kuoirme','kuoirpe','kuoirsetkish','kuoirsetuu','kuoirshi','kuoirtyshqan','kuoiruu','kuoisem','kuoisemsuoiz','kuoish','kuoishe','kuoishi','kuoishiruu','kuoishkin','kuoishuu','kuoiteruu','kuoiz','kuoizde','kuoizdeuu','kuoizdi','kuoizge','kuoizhe','kuoizildirik','kuoizqaras','kuuaiger','kuuailik','laghyl','laj','laq','lashyn','lashyq','lauuazym','maghyna','magnaj','magndaj','magndajsha','magnghaz','magnyz','magnyzdy','magnyzdylyq','mahabbat','maidenjet','maigngi','maigngilik','mailimdeme','mailimet','maimile','main','maindi','mainer','maini','mairmair','mairt','mairtebe','mairttik','maisele','maisi','maitel','maitin','maiuue','maiz','maizir','maj','maja','majburshaq','majda','majlauu','majly','majlyq','majmyl','majshabaq','majysuu','malshy','malta','maman','mamandyq','mamyq','maqal','maqam','maqsat','maqsatty','maqta','maqtanshaq','maqtanuu','maqtanysh','maquldauu','maral','marapat','marzhan','masa','masattanuu','masqara','mastanuu','mata','mazalauu','mazaqtauu','mazmun','mejirim','mejirimdi','mejirimsiz','mejiz','mejramy','meken','mektep','memleket','men','menmen','merej','merejlenuu','merejtoj','mereke','merekelik','mergen','meruuert','merzim','merzimdi','mezet','mezgil','mezgilsiz','mindet','mindetteme','mindetti','mine','mingish','minsiz','mj','mojyn','mojyndauu','mojynsynuu','molada','momaqan','momyn','mosy','mughalim','mugn','mugnajuu','mugndas','mugnly','muhjt','muidde','muijiz','muik','muildem','muilik','muimkin','muimkindik','muishe','muisin','muisinshi','munaj','munajshy','munar','munda','muoignke','muoildir','muoilsher','muoir','muoirtaban','muqjat','muqtazh','muqyl','mura','murager','muraghat','murat','murt','muryn','muz','muzdaj','muzdaq','muzhyq','mygn','mynauu','myrysh','mys','mysal','mysyq','myzh','myzhuu','naghashy','nailim','naitjzhe','naizik','najza','najzager','najzaghaj','nala','naluu','namys','namysshyl','namyssyz','nan','nanym','naqty','naqtylauu','naqtylyq','naqyl','naryghy','naryq','nauubajshy','nauuryz','nazar','ne','nege','negiz','negizdeme','negizdeuu','negizgi','nelikten','nemere','neshe','nesheuu','nesibe','nesjesi','njet','noqta','noqtabauu','nuikte','nuoiser','nur','nurly','nusqa','nusqauu','nusqauulyq','nyq','nyqtalghan','nysan','obal','obyr','odaq','oghan','ogn','ognaj','ogntuistik','oj','ojan','ojanuu','ojauu','ojlanuu','ojlauu','ojly','ojmaq','ojmauuysh','ojnaqy','ojnauu','ojpat','ojsana','ojshyl','ojuushy','ojylghan','ojyn','ojynshy','ojynshyq','olar','olzha','olzhaly','omby','on','onda','onygn','oq','oqjgha','oqshantaj','oqtauu','oquu','oquulyq','oquushy','oqymysty','oqyrman','oqyrmandar','oqytuu','oqytuushy','oqzhylan','or','oral','oraluu','oramal','oraq','orauu','ordasy','orman','ormanshy','ornatuu','orta','ortalyq','ortanzhilik','oryn','orynbasar','oryndauu','oryndy','oryndyq','orynsyz','oshaq','osy','osyghan','ot','ota','otan','otar','otashy','otauu','otyn','otyr','otyruu','otyz','ozbyr','ozuu','pajda','pajdalanuu','pajdaly','pajym','pajymdauu','pajyz','pana','panasyz','para','parasat','parasatty','paryz','pasyq','perde','pernetaqta','perzent','pil','pjaz','pyshaq','pysylda','pysyq','qaban','qabaq','qabat','qabilet','qabyldauu','qabyq','qabyrgha','qabyrghalyq','qada','qadaghalauu','qadam','qadamdauu','qadauu','qadir','qadirleuu','qadirli','qadirmendi','qadirsiz','qaghan','qaghaz','qaghazbastylyq','qaghazdar','qaghazsyz','qaghazy','qaghjda','qaghjdat','qaghuu','qagnqa','qahar','qaharly','qaharman','qaj','qajaz','qajda','qajdan','qajghy','qajghyly','qajghyruu','qajmaq','qajmyghuu','qajnaghan','qajnar','qajnarly','qajnatuu','qajnauu','qajqagn','qajragn','qajraq','qajraqshy','qajrat','qajratker','qajratty','qajrauu','qajsar','qajsarlyq','qajshy','qajshylyq','qajsy','qajt','qajta','qajtadan','qajtalanuu','qajtalauu','qajtip','qajtkende','qajtuu','qajygn','qajyn','qajynagha','qajynata','qajynbjke','qajynene','qajynsignli','qajyq','qajyqshy','qajyr','qajyruu','qajyryluu','qajyrym','qajyrymdy','qajyrymdylyq','qala','qalaj','qalajda','qalajsha','qalajsygn','qalajy','qalalyq','qalam','qalamger','qalampyr','qalaq','qalaqaj','qalaqsha','qalarlyq','qalashyq','qalauu','qalpaq','qalqan','qalqantumsyq','qalquu','qaluu','qalygn','qalygndyq','qalygnmal','qalyp','qalypshy','qalyptastyruu','qalyptasuu','qalypty','qamal','qamalghan','qamauu','qamauuyl','qamba','qamqor','qamqorlyq','qamqorshy','qamshy','qamtamasyz','qamtuu','qamyghuu','qamys','qamyt','qamzol','qan','qanaghat','qanaghattanarlyq','qanat','qanatsyz','qanatty','qandala','qandas','qandy','qanqyz','qansha','qant','qanzhar','qap','qaper','qapersiz','qapshyq','qapsyrma','qaptama','qapyryq','qaq','qaqaghan','qaqal','qaqpa','qaqpaq','qaqpashy','qaqtauu','qaqyrauu','qar','qara','qarabjdaj','qarager','qaraghaj','qaraghash','qaragnghy','qaragnghyda','qaragnghylyq','qaraj','qaralauu','qarama','qarapajym','qarapajymdylyq','qaraqat','qaraqujryq','qaraqumyq','qaraqurt','qaraqus','qarar','qarashagnyraq','qarashyq','qaratqyzuu','qaratuu','qarauu','qarauuyl','qarazhat','qarbyz','qargha','qarghy','qarghybauu','qarghys','qarly','qarlyghash','qarma','qarsaq','qarshygha','qarsy','qarsylas','qarsylasuu','qarsylyq','qarta','qartajuu','qaruu','qaruulandyruu','qaruuly','qaryn','qaryndas','qaryndash','qaryq','qaryz','qaryzdar','qarzhy','qarzhyger','qarzhylandyruu','qarzhylyq','qas','qasaqana','qasha','qashan','qashuu','qashyq','qashyr','qasiret','qasjet','qasjetti','qaskuinem','qaskuoij','qasqaghym','qasqyr','qasyq','qatajuu','qatal','qataldyq','qatar','qatardaghy','qatarlas','qate','qatelesuu','qatelik','qater','qaterli','qatty','qattylyq','qatuu','qatygez','qatyq','qatysuu','qatysuushy','qauugha','qauuip','qauuipsiz','qauuipsizdik','qauuipti','qauuly','qauuym','qauuyn','qauuyrsyn','qaz','qazan','qazanat','qazandyq','qazanzhappaj','qazaq','qazaqy','qazba','qazbauuyr','qazhauu','qazhet','qazhettilik','qazhyr','qazir','qazuu','qazy','qazylar','qazyna','qazynaly','qazyq','qj','qjal','qjaldauu','qjalj','qjanat','qjanatshyl','qjaq','qjar','qjmaj','qjmyl','qjmyldauu','qjnaluu','qjnauu','qjratuu','qjrauu','qjsajtuu','qjsajuu','qjsap','qjssa','qjsyq','qjuu','qjyn','qjyndyq','qjyr','qjyrshyq','qobyz','qobyzshy','qodyq','qogha','qogham','qognyr','qognyrauu','qognyz','qoj','qojan','qojkuoiz','qojnauu','qojshy','qojuu','qol','qola','qolat','qolbasshy','qolbasy','qoldanuu','qoldanys','qoldauu','qoldauushy','qoldjirmen','qolghap','qolshatyr','qoluoiner','qolzhazba','qomaghaj','qon','qonaq','qonaqzhajlylyq','qondyruu','qonuu','qonys','qonystauu','qopar','qoparuu','qoqys','qor','qora','qoralauu','qoraz','qorghanuu','qorghasyn','qorghauu','qorghauushy','qorlauu','qorqaq','qorquu','qorqynysh','qorqynyshty','qorqyra','qorshaghan','qorshauu','qortpa','qorytyndy','qorzhyn','qos','qosajaq','qosaqtauu','qoshaqan','qoshqar','qosuu','qosyluu','qosymsha','qosyndy','qozdyruu','qozgha','qozghal','qozghaltqysh','qozghalys','qozghauu','qozy','qubylys','quda','qudaghj','qudalyq','qudandaly','qudasha','qudiret','qudyq','qujma','qujuu','qujymshaq','qujyn','qujysqan','qula','qulama','qulan','qulaq','qulauu','quldjla','qulpynaj','qulpyruu','qulyn','qulynshaq','qulyp','qum','qumaj','quman','qumar','qumartuu','qumdaq','qumdauuyt','qumyrsqa','qunan','qundaq','qundy','qundylyq','qundyz','qupja','quptauu','quqyq','quqyqtyq','qur','qural','quraly','qurama','quramdas','quraq','qurastyruu','qurbaqa','qurby','qurdas','qurghaq','qurghaqshylyq','qurghat','qurma','qurmet','qurqyltaj','qurt','qurtqa','quruu','qurylghy','quryltaj','qurylym','qurylys','qurylysshy','quryq','qurysuu','qus','qusbegi','qushaq','qushaqta','qushtar','qusuu','qut','qutqaruu','qutyluu','quu','quuanuu','quuanysh','quuat','quuattaghysh','quuuu','quuyruu','quuyrylghan','quz','quzghyn','quzhat','quzyret','qydyruu','qygnyr','qyl','qylauu','qylauusyz','qylghy','qylmys','qylqalam','qylsha','qylysh','qylyshtasuushy','qymbat','qymbatbaghaly','qymta','qymyran','qymyz','qyna','qyr','qyraghy','qyran','qyrat','qyrauu','qyrghauuyl','qyrghj','qyrnauu','qyrquu','qyrsyq','qyry','qyryq','qyryqqabat','qys','qysh','qysha','qyshqyl','qysqa','qysqartuu','qysqash','qysqysh','qystauu','qystyrghysh','qysuu','qysym','qysyraq','qyz','qyzanaq','qyzar','qyzaryp','qyzdyruu','qyzghaldaq','qyzghanuu','qyzghanysh','qyzghylt','qyzmet','qyzmetker','qyzuu','qyzyghuu','qyzyl','qyzylkuoiz','qyzylsha','qyzyq','raisim','rajy','raqat','raqmet','raqymdy','rastauu','rasynda','razylyq','regn','regnk','renish','renzhuu','resmj','retteuu','rettik','rjzashylyq','rjzyq','ruqsat','ruuh','ruuhanj','saba','sabaq','sabauu','sabyn','sabyr','sabyrly','sabyrlyq','sadaq','sadaqshy','saghaq','saghat','saghym','saghynuu','saghynyshty','saghyz','sagnyrauuqulaq','sahna','saibiz','saibj','saijguilik','saijkes','saijkestik','sail','sailem','sailemdesuu','sain','sainde','saindi','saiske','sait','saitsiz','saitsizdik','saitte','saitti','saittilik','saiuukele','saiuule','saiuulet','saiuuletshi','saj','saja','sajahat','sajahatshy','sajasat','sajatshy','sajghaq','sajlauu','sajlauushy','sajyn','sal','sala','salaq','salauuatty','saldar','salghyrt','salmaq','salmaqty','salqyn','salqyndyq','salqynqandy','salshy','salt','saltanat','saluu','salym','salyq','salystyrmalylyq','salystyruu','samaj','samyrsyn','san','sana','sanasuu','sanauu','sandyq','sandyqsha','sap','sapa','sapar','saptajaq','saptama','saptyajaq','sapy','saq','saqa','saqal','saqjna','saqshy','saqtan','saqtandyruu','saqtanuu','saqtauu','saqtyq','saqyldaghan','saragn','saraj','sarapshy','saraptauu','sarbaz','sardar','sarghaj','sarghajuu','sarghysh','sarquu','sarqyl','sarqyluu','sarqyrama','sarqyt','sarshunaq','sartyl','sary','sarybauuyr','sarymsaq','saryn','saryshajan','saryshymshyq','sarysuu','saryzhajlauu','sasyq','sasyqkuizen','sat','satuu','satuushy','satyp','sauu','sauuap','sauuat','sauuatsyz','sauuatty','sauuda','sauudager','sauugha','sauulyq','sauumal','sauuryq','sauusaq','sauuuu','sauuyghuu','sauuyn','sauuysqan','sauuyt','saz','sazan','sazbalshyq','sazdauuyt','sazger','sazsyrnajshy','sebep','sebepti','segiz','sekir','sekiruu','seksen','sekseuuil','seleuu','semser','sen','sender','senim','senimdi','senimdilik','senimsiz','senimsizdik','senuu','sergek','sergeldegn','seri','serik','seriktes','serippe','serke','sermeuu','serpuu','seskenuu','sez','sezim','sezimdi','sezimtal','sezimtaldyq','sezuu','shaban','shabandoz','shabaq','shabarman','shabdaly','shabdar','shabuu','shabyt','shaghala','shaghuu','shaghyl','shaghym','shaghymdanuu','shaghyr','shagn','shagnghy','shagnyraq','shaijnek','shaikirt','shaj','shajan','shajna','shajnek','shajqa','shajqauu','shajuu','shajuuly','shala','shalaghaj','shalbar','shalghaj','shalgham','shalghy','shalma','shalquu','shalshyqshy','shaluu','shalyn','shamasy','shana','shanyshqy','shap','shapaghatty','shapan','shappa','shapshagn','shaq','shaqyruu','shara','sharbaq','sharqyraghan','sharshatuu','sharshauu','sharshy','shart','shartyl','shash','shashal','shashbauu','shashuu','shashyn','shatqal','shatyr','sheber','shege','shegen','sheginuu','shegirshin','shegirtke','shegnber','shegnberdign','shegngel','shek','shekara','sheksizdik','shekteuu','shelek','shelpek','sherlenuu','shertershi','shesh','sheshen','sheshendik','sheshim','sheshimdi','sheshinuu','sheshuu','shet','shetel','shetineuu','shezhire','shezhireshi','shider','shil','shildehana','shildelik','shilik','shirik','shj','shje','shjki','shjqyldauu','shjrek','shojyn','sholpan','sholpy','shomyluu','shopan','shoq','shoqaj','shoqpar','shoqy','shoqyr','shortan','shoshuu','shoshytuu','shubalshagn','shubar','shubat','shugnqyr','shulyq','shuoiguu','shuoil','shuoimele','shuoimish','shuoip','shuoipshi','shura','shuu','shuuaq','shuzhyq','shybyn','shybyq','shybysh','shydam','shydamdylyq','shydauu','shygharma','shygharuu','shygharuushy','shyghuu','shyghyn','shyghys','shygn','shygnghyr','shygnyltyr','shygnyrauu','shylbyr','shym','shymshyq','shymyldyq','shyndyq','shyntaq','shyny','shyq','shyraj','shyrghanaq','shyrpy','shyrsha','signbir','signir','signiruu','signlili','sileuusin','silke','silkinisi','silkuu','silteme','sirke','siz','sizder','sjpat','sjpauu','sjraq','sjyr','soghuu','soghuuy','soj','sojuu','sojyl','sol','soltuistik','sona','sondyqtan','sonymen','soq','soqa','sor','soragn','sorlauu','sorpa','sortagn','soruu','sosyn','sozuu','sozyluu','sugnqar','suhbat','suigngi','suignguu','suignguuir','suij','suijek','suijinshi','suijinshishi','suijmen','suijsinuu','suilgi','suilik','suilikten','suimbil','suindet','suir','suiret','suirin','suirleuu','suirt','suirtuu','suit','suizbe','suizgi','sujyq','sultan','suluu','suly','sumdyq','sumpajy','suoijle','suoijlem','suoijlesuu','suoik','suoin','suoindir','suoindiruu','suoindiruushi','suoinuu','suoire','suoiz','suoizbe','suoizdik','sur','sura','suranys','suraq','suratqyzuu','suratuu','surauu','surqaj','surqja','suryptauu','surzhylan','susty','suu','suuarmaly','suuaruu','suulyq','suuret','suuretshi','suusabyn','suusar','suusyn','suuyq','suuyr','suuyrylyp','sybagha','sybdyr','sybyrla','sybyrlauu','sybyzghy','sybyzghyshy','syghala','sygnar','sygnsuu','syj','syjla','syjlastyq','syjlauu','syjlyq','sylauu','syldyr','syltauu','sym','symbat','symbatty','symsyz','syn','synap','syndarly','syndyruu','synshy','synuu','synuushylyq','synyqshy','sypajy','sypyrghysh','sypyruu','syq','syqyr','syqyrlauuyq','syr','syrbaz','syrgha','syrghanauu','syrghyma','syrlas','syrlauu','syrmaq','syrt','syrtqy','syrttaj','syz','syzdanuu','syzghysh','syzuu','syzyq','taba','tabaldyryq','taban','tabanan','tabanbalyq','tabaq','tabaqsha','tabjghat','tabuu','tabys','tabysqa','tagha','taghan','taghdyr','taghuu','taghy','tagn','tagnalageuuimde','tagnbozynda','tagndaj','tagndanuu','tagndauu','tagnghazhajyp','tagnghysh','tagnqaluu','tagnquuraj','tagnsairide','tagnyrqauu','taikaippar','taikappar','tairbje','tairbjesiz','tairtip','taitti','taiuueldi','taiuuelsizdik','taiuuir','taiuulik','taizhirjbe','taj','tajaq','tajaz','tajlaq','tajynsha','tal','talaby','talap','talapker','talaq','talasuu','taldauu','talgham','talpynys','talqan','talqylauu','taltuis','tam','tamaq','tamsanuu','tamyr','tamyrly','tamyry','tanauu','tanuu','tany','tanyluu','tanymal','tanys','tanystyruu','tanysuu','tapa','tapqyr','tapsyrma','tapsyrys','taptauu','taq','taqja','taqpaq','taqta','taqtatas','taqyr','taqyryp','tar','taraq','taraqan','tarat','taratuu','tarauu','targhaq','targhyl','tarjh','tarmaghaj','tarpagn','tart','tartpa','tartuu','tartyluu','tartylys','tary','tas','tasbaqa','tasbauuyr','taspa','taspadaj','tasqaragnghy','tasqyn','tastauu','tasuu','tasuushy','tasymaldauu','tasyr','tat','tatqyzuu','tatuu','tauu','tauukeshi','tauuqymet','tauuyq','taza','tazala','tazalauu','tazar','tazqara','tebingi','tegene','tegin','tegis','tegisteuu','tegnbil','tegndeuu','tegndik','tegnge','tegniz','tegzhej','teke','tekemet','tekeshik','tekseruu','temir','temirzhol','tepki','ter','teregn','teregndik','terek','tereze','teri','teris','terisken','terleuu','terlik','terme','teruu','tesik','tez','tiginshi','tik','tikelej','tiksinuu','tiktuoirtburysh','til','tilashar','tildes','tili','tipti','tiriltuu','tiriluu','tirkeluu','tirkes','tirlik','tirshilik','tis','tiste','tisteuu','tizbe','tize','tizgin','tjanaqsyz','tjanaqty','tjin','tjuu','tobylghy','toghyn','toghyz','tognazuu','tognazytqysh','tognmojyn','toj','tojdyruu','tojuu','tojymsyz','tol','tolassyz','tolastauu','tolghauu','tolquu','tolqyn','tolyq','tolyqtyruu','tonauu','tonuu','top','topyraq','toq','toqash','toqpanzhilik','toqpaq','toqsan','toqta','toqtatuu','toqtauu','toqty','toquu','toqyldaq','toqym','toqymashy','tor','torghaj','torghyn','torpaq','torqa','torsyq','tory','tosap','tostaghan','tosuu','tozagn','tozuu','tughyr','tuibek','tuibit','tuigesiluu','tuigniluu','tuije','tuijekesh','tuijequs','tuijme','tuijreuuish','tuijsik','tuijuu','tuikir','tuikiruu','tuiktiara','tuileuu','tuilik','tuilki','tuimen','tuin','tuinde','tuindik','tuinibojy','tuinzharymynda','tuip','tuir','tuirlenuu','tuirt','tuis','tuishkir','tuisinuu','tuisiruu','tuiskjiz','tuisqajta','tuisuu','tuitetuu','tuitin','tuizet','tuizetuu','tujghyn','tujyq','tulgha','tulpar','tulyp','tuma','tuman','tumar','tumauu','tumsyq','tunshyqtyruu','tunyq','tuoibe','tuoignkeruu','tuoiguu','tuoil','tuoile','tuoiletkizuu','tuoileuu','tuoilquzhat','tuoimendeuu','tuoir','tuoiragha','tuoire','tuoirelik','tuoireshi','tuoirkin','tuoirt','tuois','tuoisek','tuoistik','tuoizim','tuoizuu','tuqy','tuqym','tur','turaqsyz','turaqty','turaqtylyq','turghyn','turghyz','turghyzuu','turlauuly','turlauusyz','turman','turmys','turuu','turyp','turys','tusaq','tusauu','tusauukeser','tushshy','tushshysuu','tutas','tutat','tutatuu','tutuu','tutynuushy','tuu','tuughan','tuura','tuuuu','tuuyrlyq','tuuys','tuz','tuzaq','tuzdauu','tuzdy','tuzdyq','tuzhyrymdama','tyghuu','tyghyluu','tyghyn','tyghynda','tyghyz','tygnda','tygndauu','tygnshy','tyjym','tymaq','tynuu','tynys','tyq','tyqyl','tyrbyq','tyrma','tyrna','tyrnaq','tyrnauu','tyrysuu','tyrzhjuu','tyshqan','ughym','uideris','uigngir','uiguu','uij','uijegnki','uijirim','uijlesim','uijlesimdilik','uijlestiruu','uijme','uijrek','uijrenuu','uik','uiki','uikim','uikimet','uikkish','uilek','uiles','uilesim','uilestir','uilgi','uilken','uimit','uimittenuu','uin','uinde','uir','uirej','uirle','uirleuu','uish','uishburysh','uishkir','uiskirik','uistel','uistine','uistirt','uitik','uizdiksiz','uizegngi','uizik','uizilis','uiziluu','uja','ujagn','ujaluu','ujaly','ujat','ujatsyz','ujgharym','ujqyshyl','ujyq','ujyqta','ujyqtatuu','ujyqtauu','ul','ular','ulasuu','ultabar','uluu','uly','ulyqtauu','undy','untaqta','uoigej','uoigiz','uoignir','uoikil','uoikilettik','uoikim','uoikinish','uoikinishti','uoikinuu','uoikir','uoikirik','uoikpe','uoikpeleuu','uoikshe','uoiksuu','uoiktem','uoiktemdik','uoilegn','uoilim','uoilke','uoilketanuu','uoilshe','uoilshem','uoilsheuu','uoilsheuuish','uoiluu','uoimildirik','uoimir','uoimirbajan','uoimirshegn','uoindiris','uoindiristik','uoindiruu','uoinege','uoinegeli','uoiner','uoinerli','uoinerpaz','uoinertabys','uoinim','uoinimdi','uoinimdilik','uoinuu','uoir','uoire','uoirgizuu','uoirik','uoiris','uoirkendeuu','uoirkesh','uoirkuoikirek','uoirle','uoirleuu','uoirmek','uoirmekshi','uoirmele','uoirmeleuu','uoirnek','uoirnekshi','uoirnekte','uoirshil','uoirt','uoiruu','uoish','uoishir','uoishirgish','uoishiruu','uoisim','uoisimdik','uoisimpul','uoisiruu','uoisjet','uoiskin','uoisuu','uoite','uoitemaqy','uoitinemin','uoitinish','uoitirik','uoitirikshi','uoitkel','uoitken','uoitkir','uoitkirlik','uoitkizuu','uoitpes','uoituu','uoiz','uoizdiginen','uoizekti','uoizen','uoizge','uoizgeris','uoizgeruu','uoizhet','uoizhettik','uq','uqypsyz','uqypty','ur','uran','urlauu','urpaq','urshyq','uruu','urynuu','urysuu','usaq','usaqkuoirgish','ushaq','ushqalaq','ushqyr','ushqysh','ushuu','usta','ustauu','ustaz','usynys','ut','uuaide','uuaqyt','uuaqytsha','uulanuu','uulauu','uuqalauu','uuyq','uuyz','uzyn','uzyndyq','ydys','ygnghajly','ygnghajsyz','ygnqyl','ygnyrsuu','ylghal','ymyrt','ynsap','yntalandyruu','yntyghuu','yntymaqtastyq','yqpal','yqylas','yrghaj','yryq','yrys','ysqylauu','ysqyr','ysqysh','ystauu','ystyq','ysyrap','yza','yzghar','yzgharly','yzghyryq','zaghjp','zagn','zagndastyruu','zagndy','zagndylyq','zagndylyqtar','zagnger','zagngerlik','zagnnama','zagnsyz','zaibir','zaijtuin','zair','zaiuulim','zalym','zaman','zamandas','zapyran','zar','zardap','zardapty','zarlauu','zaryghuu','zat','zattar','zauual','zejin','zejindi','zejindilik','zejnetaqy','zejnetker','zer','zerde','zerdeli','zerek','zerektik','zerger','zerli','zerthana','zerthanalyq','zertteme','zertteuu','zertteuulik','zertteuushi','zhabaghy','zhabdyqtauu','zhabuu','zhaby','zhabyghuu','zhad','zhadaghaj','zhady','zhadynama','zhagha','zhaghalauu','zhaghalauulyq','zhaghaltaj','zhaghasy','zhaghazhaj','zhaghdaj','zhaghuu','zhaghymdy','zhaghympazdyq','zhaghymsyz','zhagna','zhagnalyq','zhagnalyqtar','zhagnartuu','zhagnaruu','zhagnasha','zhagnashyl','zhagnashyldyq','zhagnbyr','zhagnghaq','zhagnghyrt','zhagnghyryq','zhagnqa','zhagnyltpash','zhahan','zhahandyq','zhaidiger','zhaindik','zhairdem','zhairdemaqy','zhaishik','zhaj','zhaja','zhajdarlylyq','zhajdary','zhajlauu','zhajly','zhajlylyq','zhajma','zhajnauu','zhajra','zhajragndauu','zhajsyz','zhajuu','zhajylym','zhajyn','zhal','zhala','zhalaqorlyq','zhalaqy','zhalauu','zhalbyz','zhaldauu','zhalgha','zhalghan','zhalghasty','zhalghastyq','zhalghastyruu','zhalghasuu','zhalghauu','zhalghauulyq','zhalghyz','zhalghyzdyq','zhalmauuyz','zhalpaq','zhalpy','zhalpygha','zhalpyhalyqtyq','zhalpylama','zhalqauu','zhalqy','zhalt','zhaltaruu','zhalyn','zhalyndaghan','zhalyndy','zhalyndylyq','zhalynsyzdyq','zhama','zhaman','zhamandyq','zhamauu','zhambas','zhamylghysh','zhamyluu','zhan','zhanarmaj','zhanashyr','zhanashyrlyq','zhanasuu','zhankeshti','zhankuijer','zhanshuu','zhansyz','zhantalas','zhantaq','zhanujalyq','zhanuuar','zhanynda','zhap','zhapa','zhapalaq','zhappaj','zhapsyruu','zhapyraq','zhaq','zhaqpasy','zhaqsartuu','zhaqsaruu','zhaqsy','zhaqsylyq','zhaqtas','zhaqtauu','zhaqtauushy','zhaqty','zhaqut','zhaqyn','zhaqynda','zhaqyndauu','zhaqyndyq','zhar','zhara','zharalauu','zharaly','zharamdy','zharamsyz','zharandyq','zharaq','zharasuu','zharasym','zharasymdy','zharatuu','zharatuuy','zharatylys','zharghy','zharghyshy','zharja','zharjalauu','zharjalylyq','zharlyq','zharma','zharnama','zharqyn','zharqyrauu','zharshy','zhartas','zharty','zhartylaj','zharuu','zharylqauushy','zharyluu','zharylys','zharym','zharyq','zharyqshaqty','zharyqta','zharyqtandyruu','zharys','zharysuu','zhas','zhasampaz','zhasampazdyq','zhasandy','zhasandylyq','zhasaq','zhasaqtauu','zhasauu','zhasauuyl','zhasqanuu','zhastyq','zhasuoispirim','zhasuusha','zhasyl','zhasymyq','zhasyn','zhasyruu','zhasyryn','zhasyrynbaq','zhasyrynuu','zhat','zhataq','zhatqyzuu','zhattauu','zhattyghuu','zhattyqtyruu','zhatuu','zhauu','zhauuap','zhauuapker','zhauuapkershilik','zhauuapta','zhauuapty','zhauugershilik','zhauulyq','zhauushy','zhauuyn','zhauuynger','zhauuyngerlikpen','zhauuyryn','zhauuyz','zhauuyzdyq','zhauuzhuirek','zhaz','zhaza','zhazalauu','zhazdyrtuu','zhazmysh','zhazuu','zhazuushy','zhazyluu','zhazyq','zhazyqsyz','zhazyqtyq','zhe','zhebe','zhebir','zhedel','zhedeldetuu','zhegizuu','zhegn','zhegnge','zhegnil','zhegnildik','zhegnilissiz','zhegniltek','zhegniluu','zhegnimpaz','zhegnis','zhegnispen','zhegnse','zhegnuu','zheguushi','zhejde','zhek','zheke','zhekebas','zhekelegen','zhekelik','zhekeshe','zhekpe','zheksuryn','zhel','zhelbauu','zheldik','zheli','zhelilik','zhelim','zhelimdeuu','zhelimtik','zhelke','zhem','zhemis','zhemisti','zhemqor','zhemqorlyq','zhemqorlyqqa','zhemsauu','zher','zherdegi','zhergilikti','zherles','zherleuu','zherserik','zhesir','zhetek','zhetekshi','zhetekshilik','zhetekteuu','zheti','zhetildiruu','zhetim','zhetistik','zhetkizuu','zhetpis','zhetuu','zheuu','zhez','zhezde','zhibek','zhiberuu','zhiger','zhigerli','zhigersiz','zhigit','zhignishke','zhikteuu','zhilik','zhip','zhiptik','zhjde','zhjdek','zhjek','zhjen','zhjenshar','zhjhaz','zhjna','zhjnaluu','zhjnalys','zhjnaq','zhjnaqtauu','zhjnaqy','zhjnaqylyq','zhjnaqylyqpen','zhjnauu','zhjren','zhjyn','zhjyntyq','zhjyrma','zhjyryluu','zhoba','zhobalanuu','zhoghaltuu','zhoghaluu','zhogharghy','zhoghary','zhogharyda','zhogharydaghy','zhognyshqa','zhojqyn','zhojuu','zhojyluu','zhol','zholatuu','zholauushy','zholbarys','zholdama','zholdas','zholdastyq','zholdauu','zholseriktik','zholyghuu','zholyqtyruu','zhomart','zhoq','zhoqtauu','zhoqtyq','zhorgha','zhorghala','zhoryq','zhospar','zhosparlauu','zhota','zhubatuu','zhudyryq','zhudyryqtasuu','zhughymdy','zhuigen','zhuigenbas','zhuigeri','zhuigir','zhuigiris','zhuigiruu','zhuije','zhuijeleuu','zhuijeli','zhuijelilikpen','zhuijesi','zhuijke','zhuijrik','zhuijriktik','zhuik','zhuikajaq','zhuikshi','zhuikteuu','zhuilde','zhuin','zhuir','zhuirek','zhuirekshe','zhuirekti','zhuirgizuushi','zhuiris','zhuiruu','zhuiz','zhuizege','zhuizgin','zhuizgish','zhuizik','zhuizim','zhuizinde','zhuizuu','zhuldyz','zhuldyzdy','zhuldyznamalyq','zhuldyzqurt','zhulqynuu','zhuluu','zhulyn','zhumbaq','zhumghansha','zhumsaq','zhumsaqtyq','zhumsartuu','zhumyluu','zhumyr','zhumyrtqa','zhumys','zhumysker','zhumysshy','zhumyssyz','zhumyssyzdyq','zhuoik','zhuoike','zhuoin','zhuoinde','zhuoindeuu','zhuoindi','zhuoinekej','zhuoinsiz','zhuoitel','zhup','zhupar','zhuqa','zhurt','zhurtshylyq','zhurtshylyqqa','zhut','zhutynuu','zhuu','zhuuan','zhuuas','zhuughysh','zhuusan','zhuusatuu','zhuuuu','zhuuynatyn','zhuuynuu','zhyghuu','zhyghyl','zhygnghyl','zhyl','zhyla','zhylagnqy','zhylan','zhylatuu','zhylauu','zhyldam','zhyldamdyq','zhyldar','zhylgha','zhylnama','zhylqy','zhylqyshy','zhyltyr','zhyluu','zhyluulyq','zhyly','zhylylyq','zhylymyq','zhylytuu','zhylzhuu','zhylzhymajtyn','zhymysqy','zhynys','zhyr','zhyra','zhyrauu','zhyrlauushy','zhyrshy','zhyrtyluu','zil','zilzala','zjan','zjandy','zjatkerlik','zor','zorgha','zorlyq','zuibairzhat','zulmat','zulym','zulymdyq','zuuyldaghan','zyghyr','zymyra','zymyran'];
+const PRE=['Adal adam abyrojly. Uoilegn uoizdigimen uoilegn.','Qajyrly tagn! Buigin uimit pen bolashaq tuuraly uoilegn zhazamyn.','QAZ pernetaqtasymen qazaqsha zhazuu ognaj.'];
+const PLAY='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>';
+/* split text into letters of this alphabet, longest letter first */
+const DG=['uoi','ai','gh','gn','ui','uu','sh','zh'];
+function split(s){
+const lo=s.replace(/[A-Z]/g,c=>c.toLowerCase()),out=[];let i=0;
+while(i<s.length){
+const ch=lo[i];
+if(ch<'a'||ch>'z'){out.push({l:s[i]});i++;continue}
+const g=DG.find(d=>lo.startsWith(d,i))||ch;
+out.push({l:s.substr(i,g.length),t:g.toUpperCase()});i+=g.length;
+}
+return out;
+}
+const rank=w=>split(w).filter(x=>x.t).map(x=>AO.indexOf(x.t));
+const cmp=(a,b)=>{const x=rank(a),y=rank(b);for(let i=0;i<Math.min(x.length,y.length);i++)if(x[i]!==y[i])return x[i]-y[i];return x.length-y.length};
+const WS=WORDS.slice().sort(cmp),REC=new Set(WORDS);
+const recs=L=>WS.filter(w=>split(w).some(x=>x.t===L)).sort((a,b)=>split(a).length-split(b).length).slice(0,4);
+const hl=(w,L)=>split(w).map(x=>x.t===L?`<mark>${esc(x.l)}</mark>`:esc(x.l)).join('');
+let cur='UOI';
+const cardEl=$('card'),stage=$('stage'),deck=$('deck'),src=$('src'),il=$('il');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const kc=t=>(GQ.has(t)?' g':VOWK.has(t)?' v':'')+(D[t].k?' l':'');
+const key=(t,x)=>`<button class="key${x||''}${kc(t)}" type="button" data-t="${t}" aria-label="${t}"><b>${t}</b><em></em></button>`;
+R.forEach((r,i)=>{$('r'+(i+1)).innerHTML=r.map(t=>key(t)).join('')});
+$('cmb').innerHTML=CMB.map(t=>key(t,' cb n'+t.length)).join('');
+const tile=t=>`<button class="tile${VOWK.has(t)?' v':''}${D[t].k?' l':''}" type="button" data-t="${t}"><b class="n${t.length}">${t}</b></button>`;
+$('t1').innerHTML=ORD.map(t=>tile(t)).join('');
+$('t3').innerHTML=LOAN.map(t=>tile(t)).join('');
+$('wds').innerHTML=WS.map(w=>`<button class="wd" type="button" data-w="${w}">${PLAY}<b${w.length>11?' class="lg"':''}>${w}</b></button>`).join('');
+function renderCard(t){
+const d=D[t],rc=recs(t);
+let h=`<div class="ct"><span class="cl">${t}</span>${d.t?`<span class="ty">${d.t}</span>`:''}</div><div class="cg">`;
+if(d.ex)h+='<span class="lb">Mysal</span><span class="exs">'+d.ex.map(w=>`<span>${hl(w,t)}</span>`).join('')+'</span>';
+if(rc.length)h+='<span class="lb">Tygndauu</span><span class="rel">'+rc.map(w=>`<button class="wd sm" type="button" data-w="${w}">${PLAY}<b>${hl(w,t)}</b></button>`).join('')+'</span>';
+if(t.length>1)h+='<span class="lb">Perneler</span><span class="kb">'+[...t].map(c=>`<kbd>${c}</kbd>`).join('<i>+</i>')+'</span>';
+if(d.r)h+='<span class="lb">Tirkesteri</span><span class="rel">'+d.r.map(x=>`<button class="chip" type="button" data-t="${x}"><b>${x}</b></button>`).join('')+'</span>';
+h+='</div>';
+if(d.n)h+=`<p class="cn">${d.n}</p>`;
+if(d.k)h+=`<p class="cn">${KR}</p>`;
+cardEl.innerHTML=h;
+}
+function light(t){
+deck.querySelectorAll('.key').forEach(k=>{k.classList.remove('on');k.removeAttribute('aria-pressed');k.lastElementChild.textContent=''});
+document.querySelectorAll('.tile').forEach(k=>k.classList.toggle('on',k.dataset.t===t));
+const on=(k,i)=>{if(!k)return;k.style.setProperty('--d',(i*.16)+'s');k.classList.remove('on');void k.offsetWidth;k.classList.add('on');k.setAttribute('aria-pressed','true')};
+if(t.length>1){
+on(deck.querySelector(`.combos [data-t="${t}"]`),0);
+[...t].forEach((c,i)=>{const k=deck.querySelector(`.row [data-t="${c}"]`);if(!k)return;const em=k.lastElementChild;em.textContent=em.textContent?em.textContent+','+(i+1):String(i+1);on(k,i+1)});
+}else on(deck.querySelector(`.row [data-t="${t}"]`),0);
+}
+function sel(t,go){
+if(!D[t])return;
+cur=t;try{localStorage.setItem('dba-cur',t)}catch(e){}
+renderCard(t);light(t);
+if(!go)return;
+const el=stage.getBoundingClientRect().height<=innerHeight-16?stage:cardEl,b=el.getBoundingClientRect();
+if(b.top<0||b.bottom>innerHeight)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
+}
+function render(){
+const s=src.value;try{localStorage.setItem('dba-src2',s)}catch(e){}
+if(!s.trim()){il.innerHTML='<p class="empty">Maitin zhazylghanda osynda airipteri shyghady.</p>';return}
+const ws=[[]];
+for(const x of split(s)){if(/\s/.test(x.l)){if(ws[ws.length-1].length)ws.push([])}else ws[ws.length-1].push(x)}
+il.innerHTML=ws.filter(w=>w.length).map(w=>{
+const word=w.filter(x=>x.t).map(x=>x.l).join('').toLowerCase();
+const play=REC.has(word)?`<button class="wd sm ic" type="button" data-w="${word}" aria-label="Tygndauu ${word}">${PLAY}</button>`:'';
+return '<span class="w">'+w.map(x=>x.t?`<span class="tk${VOWK.has(x.t)?' v':''}${x.t.length>1?' m':''}${D[x.t]&&D[x.t].k?' l':''}">${esc(x.l)}</span>`:`<span class="pn">${esc(x.l)}</span>`).join('')+play+'</span>';
+}).join('');
+}
+$('pre').innerHTML=PRE.map((p,i)=>`<button class="chip" type="button" data-p="${i}">${esc(p.split(' ').slice(0,2).join(' ').replace(/[.!]$/,''))}...</button>`).join('');
+$('clr').addEventListener('click',()=>{src.value='';render();src.focus()});
+src.addEventListener('input',render);
+/* recordings are bundled by the word's first two letters, or more where a group is large (SPLIT): pk/<letters>.json holds {word: base64 mp3} */
+const SPLIT=new Set(['ba','be','kuoi','qa','qu','sa','ta','zha']);
+const au=new Audio(),PK={},SIL='data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+let wOn=null,req=0;
+const pkey=w=>{const t=split(w).filter(x=>x.t).map(x=>x.l);let n=2;while(n<t.length&&SPLIT.has(t.slice(0,n).join('')))n++;return t.slice(0,n).join('')};
+const pack=w=>{const n=pkey(w);return PK[n]||(PK[n]=fetch('pk/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete PK[n];throw e}))};
+const stop=()=>{if(wOn)wOn.classList.remove('on');wOn=null};
+au.addEventListener('ended',stop);
+document.addEventListener('pointerdown',e=>{const w=e.target.closest&&e.target.closest('[data-w]');if(w&&REC.has(w.dataset.w))pack(w.dataset.w).catch(()=>{})});
+document.addEventListener('click',e=>{
+const w=e.target.closest('[data-w]');
+if(w){
+const word=w.dataset.w,my=++req;
+stop();wOn=w;w.classList.add('on');
+try{au.src=SIL;const p0=au.play();if(p0&&p0.catch)p0.catch(()=>{})}catch(err){}
+pack(word).then(d=>{if(my!==req)return;au.src='data:audio/mpeg;base64,'+d[word];const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{if(my===req)stop()})}).catch(()=>{if(my===req)stop()});
+return}
+const b=e.target.closest('[data-t]');if(b){sel(b.dataset.t,1);return}
+const p=e.target.closest('[data-p]');if(p){src.value=PRE[+p.dataset.p];render();return}
+});
+let buf='',bt=0;
+document.addEventListener('keydown',e=>{
+if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+if(e.target.closest&&e.target.closest('textarea,input,select'))return;
+const k=(e.key||'').toLowerCase();if(k.length!==1||k<'a'||k>'z')return;
+const n=Date.now();if(n-bt>1400)buf='';bt=n;buf=(buf+k).slice(-4);
+for(let i=buf.length;i>0;i--){const s=buf.slice(-i).toUpperCase();if(D[s]){sel(s,1);break}}
+});
+let s0=null;
+try{s0=localStorage.getItem('dba-src2');const c0=localStorage.getItem('dba-cur');if(c0&&D[c0])cur=c0}catch(e){}
+src.value=s0!==null?s0:PRE[0];
+render();sel(cur);
+}
+</script>
+</body>
+</html>
