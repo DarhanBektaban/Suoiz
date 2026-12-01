@@ -156,7 +156,7 @@ textarea{display:block;width:100%;min-height:110px;margin-top:16px;padding:12px 
 <h1>Darhan Bektaban AlphaBet</h1>
 <p class="sub">Oqyluuy Dybystaluuy<br>QAZ Pernetaqta Tuijme Qalybymen</p>
 </div>
-<p class="lede">Tek qarapajym altyn airipteri, qosymsha belgilersiz: kez kelgen pernetaqtada terip zhazuugha bolady. Tuijmeni basyp kuoirigniz.</p>
+<p class="lede">Tek qarapajym latyn airipteri, qosymsha belgilersiz: kez kelgen pernetaqtada terip zhazuugha bolady. Tuijmeni basyp kuoirigniz.</p>
 </div>
 <div class="stage" id="stage">
 <div>
@@ -350,12 +350,12 @@ return '<span class="w">'+w.map(x=>x.t?`<span class="tk${VOWK.has(x.t)?' v':''}$
 $('pre').innerHTML=PRE.map((p,i)=>`<button class="chip" type="button" data-p="${i}">${esc(p.split(' ').slice(0,2).join(' ').replace(/[.!]$/,''))}...</button>`).join('');
 $('clr').addEventListener('click',()=>{src.value='';render();src.focus()});
 src.addEventListener('input',render);
-/* recordings are bundled by the word's first two letters, or more where a group is large (SPLIT): pk/<letters>.json holds {word: base64 mp3} */
+/* recordings are bundled by the word's first two letters, or more where a group is large (SPLIT): pk-<letters>.json holds {word: base64 mp3} */
 const SPLIT=new Set(['ba','be','kuoi','qa','qu','sa','ta','zha']);
 const au=new Audio(),PK={},SIL='data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
 let wOn=null,req=0;
 const pkey=w=>{const t=split(w).filter(x=>x.t).map(x=>x.l);let n=2;while(n<t.length&&SPLIT.has(t.slice(0,n).join('')))n++;return t.slice(0,n).join('')};
-const pack=w=>{const n=pkey(w);return PK[n]||(PK[n]=fetch('pk/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete PK[n];throw e}))};
+const pack=w=>{const n=pkey(w);return PK[n]||(PK[n]=fetch('pk-'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete PK[n];throw e}))};
 const stop=()=>{if(wOn)wOn.classList.remove('on');wOn=null};
 au.addEventListener('ended',stop);
 document.addEventListener('pointerdown',e=>{const w=e.target.closest&&e.target.closest('[data-w]');if(w&&REC.has(w.dataset.w))pack(w.dataset.w).catch(()=>{})});
